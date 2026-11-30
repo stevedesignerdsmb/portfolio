@@ -26,6 +26,7 @@ export default function Home() {
 
         <div className="mt-5 space-y-4 text-[14px] leading-5 text-fg">
           <p>I design product interfaces and build them in code. Lately that means AI agents: what they say, what they show while they work, and the screens around them.</p>
+          <p>I’m from Mexico and work remotely.</p>
           <p>
             Right now I’m a design engineer at <TextLink href="https://kiiex.io">Kiiex</TextLink>, working on cross-border
             payments and trading. Before that, <TextLink href="https://smb.co">SMB.co</TextLink> and{' '}
