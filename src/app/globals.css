@@ -684,3 +684,194 @@ strong, b { font-weight: 550; }
   #cv section { margin-top: 12px; }
   #cv .cv-role + .cv-role { margin-top: 8px; }
 }
+
+
+
+/* ------------------------------------------------------------------ */
+/* Task cost demo. Sits on the playground's grey stage and speaks its   */
+/* tokens; the prototype's blue, red and green carry the data only      */
+/* ------------------------------------------------------------------ */
+.tc {
+  --tc-ease: cubic-bezier(0.23, 1, 0.32, 1); /* entering */
+  --tc-move: cubic-bezier(0.77, 0, 0.175, 1); /* moving on screen */
+  --tc-page: transparent;
+  --tc-card: var(--surface);
+  --tc-bubble: var(--surface);
+  --tc-ink: var(--fg);
+  --tc-soft: var(--fg-2);
+  --tc-mute: var(--fg-3);
+  --tc-faint: var(--fg-4);
+  --tc-dim: var(--line-strong);
+  --tc-track: var(--surface-3);
+  --tc-other: color-mix(in srgb, var(--fg) 34%, var(--surface));
+  --tc-left: var(--line-strong);
+  --tc-edge: var(--line);
+  --tc-card-shadow: var(--shadow-card);
+  --tc-opt: var(--surface-2);
+  --tc-opt-hover: var(--surface-3);
+  --tc-blue: #007aff;
+  --tc-blue-rgb: 0 122 255;
+  --tc-red-rgb: 255 59 48;
+  --tc-red-ink: #d70015;
+  --tc-green: #34c759;
+  --tc-on-green: #ffffff;
+  --tc-ok: #34c759;
+  --tc-warn: #ff9500;
+  --tc-over: #ff3b30;
+  /* three buttons, three jobs, all in the site's own materials */
+  --tc-pri: var(--primary);
+  --tc-pri-ink: var(--primary-fg);
+  --tc-pri-hover: var(--primary-hover);
+  --tc-pri-press: var(--primary-hover);
+  --tc-pri-shadow: var(--shadow-primary);
+  --tc-pri-glow: 0 0 0 4px rgb(19 19 22 / 0.06);
+  --tc-pri-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0));
+  --tc-neu: var(--surface);
+  --tc-neu-hover: var(--surface-2);
+  --tc-neu-shadow: var(--shadow-button);
+  --tc-txt: var(--fg-3);
+  --tc-txt-hover: rgb(19 19 22 / 0.05);
+}
+[data-theme='dark'] .tc {
+  --tc-blue: #0a84ff;
+  --tc-blue-rgb: 10 132 255;
+  --tc-red-rgb: 255 69 58;
+  --tc-red-ink: #ff453a;
+  --tc-green: #30d158;
+  --tc-on-green: #131316;
+  --tc-ok: #30d158;
+  --tc-warn: #ff9f0a;
+  --tc-over: #ff453a;
+  --tc-pri-glow: 0 0 0 4px rgb(255 255 255 / 0.07);
+  --tc-pri-sheen: linear-gradient(180deg, rgb(255 255 255 / 0), rgb(0 0 0 / 0.07));
+  --tc-txt-hover: rgb(255 255 255 / 0.06);
+}
+
+/* the card, the composer: one surface, one edge */
+.tc-card { box-shadow: var(--tc-card-shadow); }
+.tc-composer { box-shadow: var(--shadow-card); }
+.tc-bubble { box-shadow: 0 0 0 1px var(--line); }
+
+/* the feed sits on the composer; if it ever outgrows the stage, the top fades rather than cuts */
+.tc-feed {
+  mask-image: linear-gradient(to bottom, transparent 0, #000 32px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 32px);
+}
+
+/* bar: striped while it is only a forecast, solid once approved */
+/* forecast and shortfall share one stripe recipe, so blue and red read at the same weight */
+.tc-pending { background: repeating-linear-gradient(-45deg, rgb(var(--tc-blue-rgb) / 0.6) 0 3px, rgb(var(--tc-blue-rgb) / 0.18) 3px 6px); }
+.tc-short { background: repeating-linear-gradient(-45deg, rgb(var(--tc-red-rgb) / 0.6) 0 3px, rgb(var(--tc-red-rgb) / 0.18) 3px 6px); }
+[data-theme='dark'] .tc-pending { background: repeating-linear-gradient(-45deg, rgb(var(--tc-blue-rgb) / 0.8) 0 3px, rgb(var(--tc-blue-rgb) / 0.26) 3px 6px); }
+[data-theme='dark'] .tc-short { background: repeating-linear-gradient(-45deg, rgb(var(--tc-red-rgb) / 0.8) 0 3px, rgb(var(--tc-red-rgb) / 0.26) 3px 6px); }
+/* the bar draws in once, its parts slide when the frequency changes, and approving fills the forecast */
+.tc-reveal { clip-path: inset(0 100% 0 0 round 6px); }
+.tc-reveal.is-on { clip-path: inset(0 0 0 0 round 6px); transition: clip-path 0.7s var(--tc-ease); }
+.tc-part { transition: clip-path 0.5s var(--tc-move); }
+.tc-commit { transition: clip-path 0.45s var(--tc-ease); }
+
+/* status dot */
+.tc-dot { display: block; flex: none; width: 7px; height: 7px; border-radius: 50%; transition: background-color 0.4s ease, box-shadow 0.4s ease; }
+.tc-dot[data-tone='ok'] { background: var(--tc-ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc-ok) 18%, transparent); }
+.tc-dot[data-tone='warn'] { background: var(--tc-warn); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc-warn) 18%, transparent); }
+.tc-dot[data-tone='over'] { background: var(--tc-over); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc-over) 20%, transparent); }
+
+/* motion: things enter with ease-out, never from nothing */
+.tc-rise { animation: tc-rise 0.5s var(--tc-ease) both; }
+@keyframes tc-rise { from { opacity: 0; transform: translateY(10px) scale(0.985); } }
+.tc-swap { animation: tc-swap 0.22s var(--tc-ease) both; }
+@keyframes tc-swap { from { opacity: 0; filter: blur(2px); transform: translateY(3px); } }
+.tc-fold { transition: grid-template-rows 0.3s var(--tc-ease), opacity 0.2s ease; }
+.tc-breathe { animation: tc-breathe 1s ease-in-out infinite; }
+@keyframes tc-breathe { 50% { opacity: 0.35; transform: scale(0.8); } }
+.tc-shimmer {
+  background: linear-gradient(90deg, var(--tc-mute) 0%, var(--tc-mute) 40%, var(--tc-ink) 50%, var(--tc-mute) 60%, var(--tc-mute) 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: tc-swap 0.22s var(--tc-ease) both, tc-shine 1.2s linear infinite;
+}
+@keyframes tc-shine { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+.tc-draw { stroke-dasharray: 30; animation: tc-draw 0.4s var(--tc-ease) 0.08s both; }
+@keyframes tc-draw { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
+.tc-caret { display: inline-block; width: 1.5px; height: 16px; margin-left: 1px; vertical-align: -3px; background: var(--tc-blue); animation: tc-blink 1s steps(1) infinite; }
+@keyframes tc-blink { 50% { opacity: 0; } }
+/* the tour's pointer glides between targets; the press is quick */
+.tc-cursor { transition: transform 0.7s var(--tc-move), opacity 0.2s ease-out; will-change: transform; }
+.tc-cursor > svg { transform-origin: 3px 3px; transition: transform 0.12s ease-out; filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.35)); }
+
+/* in the components layer, so a size or radius utility on one button still wins */
+@layer components {
+/* buttons: shared mechanics, three distinct faces */
+.tc-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 160ms var(--tc-ease), background-color 180ms ease, box-shadow 250ms ease, color 180ms ease;
+}
+.tc-btn:focus-visible { outline: 2px solid var(--tc-blue); outline-offset: 2px; }
+.tc-btn:active, .tc-btn.is-press { transform: scale(0.96); }
+/* the one decision: a raised key with a sheen */
+.tc-pri, .tc-neu { border-radius: 999px; }
+.tc-pri { background: var(--tc-pri); color: var(--tc-pri-ink); box-shadow: var(--tc-pri-shadow); }
+.tc-pri::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--tc-pri-sheen); pointer-events: none; }
+.tc-pri.is-hover { background: var(--tc-pri-hover); box-shadow: var(--tc-pri-shadow), var(--tc-pri-glow); }
+@media (hover: hover) and (pointer: fine) { .tc-pri:hover { background: var(--tc-pri-hover); box-shadow: var(--tc-pri-shadow), var(--tc-pri-glow); } }
+.tc-pri:active, .tc-pri.is-press { background: var(--tc-pri-press); }
+/* the way out: a filled neutral, quieter than the decision */
+.tc-neu { background: var(--tc-neu); color: var(--tc-ink); box-shadow: var(--tc-neu-shadow); }
+.tc-neu.is-hover { background: var(--tc-neu-hover); }
+@media (hover: hover) and (pointer: fine) { .tc-neu:hover { background: var(--tc-neu-hover); } }
+/* everything else: text that lights up on hover */
+.tc-txt { background: transparent; color: var(--tc-txt); padding: 0 12px; }
+.tc-txt.is-hover { background: var(--tc-txt-hover); color: var(--tc-ink); }
+@media (hover: hover) and (pointer: fine) { .tc-txt:hover { background: var(--tc-txt-hover); color: var(--tc-ink); } }
+/* the task picker: the site's segmented control */
+.tc-seg.tc-txt:hover { background: transparent; }
+.tc-seg[aria-pressed='true'] { background: var(--surface); color: var(--fg); box-shadow: var(--shadow-button); }
+
+/* the over-limit choices: a list of radios, the picked one ringed */
+.tc-opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 12px;
+  text-align: left;
+  color: var(--tc-ink);
+  background: var(--tc-opt);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.16s var(--tc-ease);
+}
+.tc-opt.is-hover { background: var(--tc-opt-hover); }
+@media (hover: hover) and (pointer: fine) { .tc-opt:hover { background: var(--tc-opt-hover); } }
+.tc-opt.on { background: rgb(var(--tc-blue-rgb) / 0.08); }
+.tc-opt:active, .tc-opt.is-press { transform: scale(0.985); }
+.tc-opt:focus-visible { outline: 2px solid var(--tc-blue); outline-offset: 2px; }
+.tc-radio { width: 16px; height: 16px; flex: none; border-radius: 50%; box-sizing: border-box; border: 1.5px solid var(--tc-faint); transition: border 0.2s var(--tc-ease); }
+.tc-opt.on .tc-radio { border: 5px solid var(--tc-blue); }
+}
+
+/* reduced motion: keep the fades so state changes still read, drop the travel */
+@keyframes tc-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .tc-rise, .tc-swap { animation: tc-fade 0.2s ease-out both; }
+  .tc-shimmer { animation: tc-fade 0.2s ease-out both; background: none; color: var(--tc-mute); }
+  .tc-breathe, .tc-caret, .tc-draw { animation: none; }
+  .tc-reveal.is-on, .tc-part, .tc-commit, .tc-fold, .tc-cursor, .tc-cursor > svg { transition: none; }
+  .tc-btn, .tc-opt { transition: background-color 0.15s ease, color 0.15s ease; }
+}

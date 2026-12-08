@@ -6,7 +6,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { DotMorph } from './DotMorph';
 import { FinaWave } from './FinaWave';
 import { IconCaretDown, IconCheck, IconReplay, IconSparkle } from './Icons';
+import { PixelGrid } from './PixelGrid';
 import { PromptBox } from './PromptBox';
+import { TaskCost } from './TaskCost';
 import { cn } from '@/lib/utils';
 
 /* ------------------------------------------------------------------ */
@@ -110,18 +112,6 @@ const SOURCE = 'bbva.mx';
 const before = 'You spent $1,240 on food in October, about 18% more than September.'.split(' ');
 const after = 'Your Visa payment of $820 is due Friday; paying it Thursday avoids the late fee.'.split(' ');
 const TOTAL = before.length + 1 + after.length; // +1 for the source chip
-
-/** 3×3 pixel loader: cells light up in a snake, like beautifului.dev's "Drive". */
-function PixelGrid() {
-  const order = [0, 1, 2, 5, 4, 3, 6, 7, 8];
-  return (
-    <span aria-hidden className="grid size-[11px] grid-cols-3 gap-px">
-      {Array.from({ length: 9 }, (_, i) => (
-        <span key={i} className="pixel size-[3px] rounded-[0.5px] bg-fg" style={{ animationDelay: `${order.indexOf(i) * 90}ms` }} />
-      ))}
-    </span>
-  );
-}
 
 function AgentDemo() {
   const ref = useRef<HTMLDivElement>(null);
@@ -367,9 +357,20 @@ function FinaDemo() {
   );
 }
 
+function ScheduleDemo() {
+  // the demo carries its own task controls; replay remounts it, so the tour starts clean
+  const [run, setRun] = useState(0);
+  return (
+    <Demo title="Predictable automation" note="The cost, before it runs" onReplay={() => setRun((n) => n + 1)} stage="p-0 grid-cols-[minmax(0,1fr)]">
+      <TaskCost key={run} />
+    </Demo>
+  );
+}
+
 export function Demos() {
   return (
     <div className="grid gap-4">
+      <ScheduleDemo />
       <PromptDemo />
       <div className="grid gap-4 sm:grid-cols-2">
         <MorphButtonDemo />
