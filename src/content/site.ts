@@ -508,9 +508,18 @@ export type Shot = {
   note: string;
   kind: 'Mobile' | 'Web' | 'System';
   year: string;
+  /** A sharper file for the lightbox, when src isn't a Cloudinary URL. */
+  full?: string;
+  /** A short muted loop; src is then its poster. */
+  video?: string;
 };
 
 export const shots: Shot[] = [
+  { id: 'all-done', src: '/playground/all-done.jpg', video: '/playground/all-done.mp4', title: 'All done', note: 'Last step of a crypto transfer, with light sweeping the screen edge.', kind: 'Mobile', year: '2026' },
+  { id: 'data-inventory', src: '/playground/data-inventory.jpg', full: '/playground/data-inventory@2x.jpg', title: 'Data inventory', note: 'Databases by country, storage and area for a privacy-compliance tool.', kind: 'Web', year: '2026' },
+  { id: 'processing-record', src: '/playground/processing-record.jpg', full: '/playground/processing-record@2x.jpg', title: 'Processing record', note: 'One personal-data flow, from company to platforms, in the same tool.', kind: 'Web', year: '2026' },
+  { id: 'event-planner', src: '/playground/event-planner.jpg', full: '/playground/event-planner@2x.jpg', title: 'Event planner', note: 'Upcoming events with a calendar empty state.', kind: 'Web', year: '2026' },
+  { id: 'bulk-upload', src: '/playground/bulk-upload.jpg', full: '/playground/bulk-upload@2x.jpg', title: 'Bulk upload', note: 'Add apartments by hand or from a CSV, for building inspections.', kind: 'Web', year: '2026' },
   { id: 'crypto', src: cld('crypto_wallet_xjkhvr'), title: 'Crypto onboarding', note: 'Three-step onboarding for an AI crypto trading app.', kind: 'Mobile', year: '2025' },
   { id: 'wallet', src: cld('wallet_ihboqi'), title: 'Personal wallet', note: 'Net-worth overview and card customisation.', kind: 'Mobile', year: '2025' },
   { id: 'domains', src: cld('namecheap_extois'), title: 'Domain manager', note: 'Hosting and domain list, light.', kind: 'Web', year: '2025' },

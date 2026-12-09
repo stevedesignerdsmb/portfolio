@@ -79,13 +79,21 @@ export function Playground({ shots }: { shots: ShotT[] }) {
               aria-label={`Open ${s.title}`}
             >
               <div className="overflow-hidden rounded-[14px] bg-surface-2 shadow-ring">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={s.src}
-                  alt=""
-                  loading="lazy"
-                  className="block w-full transition-transform duration-700 ease-out-expo group-hover:scale-[1.012]"
-                />
+                {s.video ? (
+                  <Loop
+                    src={s.video}
+                    poster={s.src}
+                    className="block w-full transition-transform duration-700 ease-out-expo group-hover:scale-[1.012]"
+                  />
+                ) : (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={s.src}
+                    alt=""
+                    loading="lazy"
+                    className="block w-full transition-transform duration-700 ease-out-expo group-hover:scale-[1.012]"
+                  />
+                )}
               </div>
               <div className="mt-2 flex items-baseline justify-between gap-3 px-0.5">
                 <span className="text-[14px] font-medium text-fg">{s.title}</span>
@@ -107,10 +115,22 @@ export function Playground({ shots }: { shots: ShotT[] }) {
         {cur ? (
           <div className="overflow-hidden rounded-[18px] bg-surface shadow-lift">
             <div className="relative h-[min(72dvh,680px)] bg-surface-2">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img key={`lo-${cur.id}`} src={cur.src} alt="" aria-hidden className="absolute inset-0 h-full w-full object-contain p-4 sm:p-8" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img key={cur.id} src={cur.src.replace('w_1600', 'w_2400')} alt={cur.title} className="absolute inset-0 h-full w-full object-contain p-4 sm:p-8" />
+              {cur.video ? (
+                <Loop
+                  key={cur.id}
+                  src={cur.video}
+                  poster={cur.src}
+                  label={cur.title}
+                  className="absolute inset-0 h-full w-full object-contain p-4 sm:p-8"
+                />
+              ) : (
+                <>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img key={`lo-${cur.id}`} src={cur.src} alt="" aria-hidden className="absolute inset-0 h-full w-full object-contain p-4 sm:p-8" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img key={cur.id} src={cur.full ?? cur.src.replace('w_1600', 'w_2400')} alt={cur.title} className="absolute inset-0 h-full w-full object-contain p-4 sm:p-8" />
+                </>
+              )}
             </div>
             <div className="flex items-center justify-between gap-4 border-t border-line px-5 py-4">
               <div className="min-w-0">
@@ -151,5 +171,31 @@ export function Playground({ shots }: { shots: ShotT[] }) {
         ) : null}
       </dialog>
     </>
+  );
+}
+
+/** A short muted loop. Plays only on screen, and holds on its poster for reduced motion. */
+function Loop({ src, poster, label, className }: { src: string; poster: string; label?: string; className?: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? el.play().catch(() => {}) : el.pause()), { threshold: 0.25 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <video
+      ref={ref}
+      src={src}
+      poster={poster}
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+      className={className}
+    />
   );
 }
