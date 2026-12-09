@@ -508,17 +508,26 @@ export type Shot = {
   note: string;
   kind: 'Mobile' | 'Web' | 'System';
   year: string;
+  /** A sharper file for the lightbox, when src isn't a Cloudinary URL. */
+  full?: string;
+  /** A short muted loop; src is then its poster. */
+  video?: string;
 };
 
 export const shots: Shot[] = [
-  { id: 'crypto', src: cld('crypto_wallet_xjkhvr'), title: 'Crypto onboarding', note: 'Three-step onboarding for an AI crypto trading app.', kind: 'Mobile', year: '2025' },
+  { id: 'all-done', src: '/playground/all-done.jpg', video: '/playground/all-done.mp4', title: 'All done', note: 'Last step of a crypto transfer, with light sweeping the screen edge.', kind: 'Mobile', year: '2026' },
+  { id: 'data-inventory', src: '/playground/data-inventory.webp', full: '/playground/data-inventory@2x.webp', title: 'Data inventory', note: 'Databases by country, storage and area for a privacy-compliance tool.', kind: 'Web', year: '2026' },
   { id: 'wallet', src: cld('wallet_ihboqi'), title: 'Personal wallet', note: 'Net-worth overview and card customisation.', kind: 'Mobile', year: '2025' },
-  { id: 'domains', src: cld('namecheap_extois'), title: 'Domain manager', note: 'Hosting and domain list, light.', kind: 'Web', year: '2025' },
-  { id: 'domains-dark', src: cld('namecheapdark_fu2v38'), title: 'Domain manager, dark', note: 'Same surface, dark theme.', kind: 'Web', year: '2025' },
-  { id: 'smb-dash', src: cld('smb_dashboard_h3yqu0'), title: 'Requests inbox', note: 'Deal requests with an assistant side panel.', kind: 'Web', year: '2025' },
-  { id: 'agent', src: cld('agent_ilkvew'), title: 'Agent console', note: 'Run logs and tools for an AI agent.', kind: 'Web', year: '2025' },
   { id: 'palette', src: cld('pallet_h4n09h'), title: 'Kanban board', note: 'Pipeline board with avatars and tags.', kind: 'System', year: '2025' },
+  { id: 'event-planner', src: '/playground/event-planner.webp', full: '/playground/event-planner@2x.webp', title: 'Event planner', note: 'Upcoming events with a calendar empty state.', kind: 'Web', year: '2026' },
+  { id: 'crypto', src: cld('crypto_wallet_xjkhvr'), title: 'Crypto onboarding', note: 'Three-step onboarding for an AI crypto trading app.', kind: 'Mobile', year: '2025' },
+  { id: 'domains', src: cld('namecheap_extois'), title: 'Domain manager', note: 'Hosting and domain list, light.', kind: 'Web', year: '2025' },
   { id: 'mobile', src: cld('Mobile_App_ynnfnc'), title: 'Live event story', note: 'Vertical story card for a live freediving event.', kind: 'Mobile', year: '2025' },
+  { id: 'processing-record', src: '/playground/processing-record.webp', full: '/playground/processing-record@2x.webp', title: 'Processing record', note: 'One personal-data flow, from company to platforms, in the same tool.', kind: 'Web', year: '2026' },
+  { id: 'smb-dash', src: cld('smb_dashboard_h3yqu0'), title: 'Requests inbox', note: 'Deal requests with an assistant side panel.', kind: 'Web', year: '2025' },
   { id: 'oxxly', src: cld('oxxly_swluxa'), title: 'Daily planner', note: 'Warm, playful planner home screen.', kind: 'Mobile', year: '2025' },
+  { id: 'bulk-upload', src: '/playground/bulk-upload.webp', full: '/playground/bulk-upload@2x.webp', title: 'Bulk upload', note: 'Add apartments by hand or from a CSV, for building inspections.', kind: 'Web', year: '2026' },
+  { id: 'agent', src: cld('agent_ilkvew'), title: 'Agent console', note: 'Run logs and tools for an AI agent.', kind: 'Web', year: '2025' },
   { id: 'concept', src: cld('concept_u2osi7'), title: 'Collection detail', note: 'Specimen detail page for a collecting app.', kind: 'Mobile', year: '2025' },
+  { id: 'domains-dark', src: cld('namecheapdark_fu2v38'), title: 'Domain manager, dark', note: 'Same surface, dark theme.', kind: 'Web', year: '2025' },
 ];

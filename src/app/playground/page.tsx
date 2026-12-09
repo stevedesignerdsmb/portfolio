@@ -15,10 +15,10 @@ export default function PlaygroundPage() {
           Interactions you can play with, all built in code, and interface shots from real projects and side explorations.
         </p>
       </Pad>
-      <Section title="Interactions">
+      <Section id="interactions" title="Interactions">
         <Demos />
       </Section>
-      <Section title="Shots">
+      <Section id="shots" title="Shots">
         <Playground shots={shots} />
       </Section>
 
